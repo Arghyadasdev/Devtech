@@ -1,36 +1,23 @@
-"use client";
-
 import { AnimatedMarqueeHero } from "@/components/ui/hero-3";
 
-const SHOWCASE_IMAGES = [
-  "https://images.unsplash.com/photo-1518770660439-4636190af475?w=400&h=560&fit=crop&q=80&auto=format",
-  "https://images.unsplash.com/photo-1504639725590-34d0984388bd?w=400&h=560&fit=crop&q=80&auto=format",
-  "https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=400&h=560&fit=crop&q=80&auto=format",
-  "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=400&h=560&fit=crop&q=80&auto=format",
-  "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=400&h=560&fit=crop&q=80&auto=format",
-  "https://images.unsplash.com/photo-1531297484001-80022131f5a1?w=400&h=560&fit=crop&q=80&auto=format",
-  "https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=400&h=560&fit=crop&q=80&auto=format",
-  "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=400&h=560&fit=crop&q=80&auto=format",
-];
+const unsplash = (id: string) =>
+  `https://images.unsplash.com/photo-${id}?w=600&h=750&fit=crop&q=75&auto=format`;
+
+const IMAGES = [
+  "1518770660439-4636190af475",
+  "1504639725590-34d0984388bd",
+  "1451187580459-43490279c0fa",
+  "1498050108023-c5249f4df085",
+  "1550751827-4bd374c3f58b",
+  "1460925895917-afdab827c52f",
+].map(unsplash);
 
 export default function MarqueeHero() {
   return (
     <AnimatedMarqueeHero
-      tagline="Trusted by 50+ businesses worldwide"
-      title={
-        <>
-          We Build Products
-          <br />
-          People Actually Use
-        </>
-      }
-      description="From startups to enterprises, Dev Technology ships software, cloud infrastructure and AI solutions that scale with your business."
-      ctaText="Start Your Project"
-      images={SHOWCASE_IMAGES}
-      onCtaClick={() => {
-        const el = document.getElementById("contact");
-        if (el) el.scrollIntoView({ behavior: "smooth" });
-      }}
+      title="We build products people actually use."
+      description="From startups to enterprises, more than 50 businesses rely on Dev Technology to ship their software, run their cloud infrastructure and put AI to work."
+      images={IMAGES}
     />
   );
 }

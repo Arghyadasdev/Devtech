@@ -1,187 +1,200 @@
-"use client";
-
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
+
+const line = { fill: "none", stroke: "currentColor", strokeWidth: 1.5 } as const;
+
+function Art({ children }: { children: React.ReactNode }) {
+  return (
+    <div className="work-art" aria-hidden="true">
+      <svg viewBox="0 0 400 200" preserveAspectRatio="xMidYMid meet">
+        {children}
+      </svg>
+    </div>
+  );
+}
+
+/** A small neural network with one path lit. */
+function NetworkArt() {
+  const layers = [
+    { x: 80, ys: [50, 100, 150] },
+    { x: 160, ys: [34, 78, 122, 166] },
+    { x: 240, ys: [34, 78, 122, 166] },
+    { x: 320, ys: [70, 130] },
+  ];
+  return (
+    <Art>
+      <g {...line} opacity={0.45} strokeWidth={1}>
+        {layers.slice(0, -1).flatMap((a, i) =>
+          a.ys.flatMap((y1) =>
+            layers[i + 1].ys.map((y2) => (
+              <line key={`${i}-${y1}-${y2}`} x1={a.x} y1={y1} x2={layers[i + 1].x} y2={y2} />
+            ))
+          )
+        )}
+      </g>
+      <path className="hot trace" pathLength={1} d="M80 100 L160 78 L240 122 L320 70" {...line} strokeWidth={2} />
+      {layers.flatMap((l) =>
+        l.ys.map((y) => <circle key={`${l.x}-${y}`} cx={l.x} cy={y} r={6} {...line} fill="var(--surface)" />)
+      )}
+      <g className="hot" fill="currentColor">
+        <circle cx={80} cy={100} r={6} />
+        <circle cx={160} cy={78} r={6} />
+        <circle cx={240} cy={122} r={6} />
+        <circle cx={320} cy={70} r={6} />
+      </g>
+    </Art>
+  );
+}
+
+/** Four modules joined to one shared record. */
+function ModulesArt() {
+  const boxes = [[70, 28], [270, 28], [70, 132], [270, 132]];
+  return (
+    <Art>
+      <path className="hot trace" pathLength={1} d="M130 48 H200 V152 H270" {...line} strokeWidth={2} />
+      <path d="M270 48 H200 M130 152 H200" {...line} />
+      {boxes.map(([x, y]) => (
+        <g key={`${x}-${y}`} {...line}>
+          <rect x={x} y={y} width={60} height={40} rx={5} fill="var(--surface)" />
+          <path d={`M${x + 10} ${y + 15} h26 M${x + 10} ${y + 25} h40`} />
+        </g>
+      ))}
+      <rect className="hot" x={180} y={80} width={40} height={40} rx={8} {...line} strokeWidth={2} fill="var(--surface)" />
+    </Art>
+  );
+}
+
+/** A vital-signs trace over a baseline. */
+function PulseArt() {
+  return (
+    <Art>
+      <path d="M50 60 H350 M50 100 H350 M50 140 H350" {...line} opacity={0.4} strokeWidth={1} />
+      <path
+        className="hot trace"
+        pathLength={1}
+        d="M50 100 H130 L145 84 L160 100 H180 L196 40 L214 162 L228 100 H256 L272 86 L288 100 H350"
+        {...line}
+        strokeWidth={2}
+        strokeLinejoin="round"
+      />
+    </Art>
+  );
+}
+
+/** Three regions of nodes under one control plane. */
+function ClusterArt() {
+  return (
+    <Art>
+      <path d="M200 58 V84 M100 116 V84 H300 V116 M200 84 V116" {...line} />
+      <rect className="hot" x={160} y={26} width={80} height={32} rx={6} {...line} strokeWidth={2} />
+      {[60, 160, 260].map((x, r) => (
+        <g key={x} {...line}>
+          <rect x={x} y={116} width={80} height={56} rx={6} />
+          {[0, 1, 2].map((i) => (
+            <rect
+              key={i}
+              className={i <= r ? "hot" : undefined}
+              x={x + 12 + i * 20}
+              y={136}
+              width={14}
+              height={16}
+              rx={2}
+              fill={i <= r ? "currentColor" : "none"}
+            />
+          ))}
+        </g>
+      ))}
+    </Art>
+  );
+}
+
+/** Orders climbing over time. */
+function OrdersArt() {
+  const bars = [28, 40, 36, 54, 62, 58, 80, 96];
+  return (
+    <Art>
+      <path d="M70 160 H330" {...line} />
+      {bars.map((h, i) => (
+        <rect key={i} x={78 + i * 32} y={160 - h} width={18} height={h} rx={2} fill="currentColor" opacity={0.45} />
+      ))}
+      <path
+        className="hot trace"
+        pathLength={1}
+        d={bars.map((h, i) => `${i ? "L" : "M"}${87 + i * 32} ${142 - h}`).join(" ")}
+        {...line}
+        strokeWidth={2}
+        strokeLinejoin="round"
+      />
+    </Art>
+  );
+}
 
 const projects = [
   {
     name: "Dev AI",
-    category: "AI / Machine Learning",
+    category: "AI and machine learning",
     desc: "AI-powered software and intelligent automation platform enabling businesses to automate repetitive workflows.",
     stack: ["Python", "TensorFlow", "FastAPI", "React"],
-    accent: "#84cc16",
-    span: "lg:col-span-2",
+    art: NetworkArt,
   },
   {
     name: "Enterprise ERP",
-    category: "Software Development",
+    category: "Software development",
     desc: "Integrated ERP for schools, colleges and businesses. HR, finance, inventory and academic management.",
     stack: ["Node.js", "PostgreSQL", "React", "Docker"],
-    accent: "#06b6d4",
-    span: "",
+    art: ModulesArt,
   },
   {
     name: "HealthPredict",
-    category: "AI / Healthcare",
+    category: "AI for healthcare",
     desc: "AI health risk prediction using ML models trained on clinical datasets to surface early risk signals.",
     stack: ["Python", "Scikit-learn", "Next.js", "AWS"],
-    accent: "#10b981",
-    span: "",
+    art: PulseArt,
   },
   {
     name: "CloudOps",
-    category: "Cloud / DevOps",
+    category: "Cloud and DevOps",
     desc: "Cloud infrastructure automation. Multi-cloud provisioning, monitoring, alerting and CI/CD management.",
     stack: ["Terraform", "Kubernetes", "Go", "Grafana"],
-    accent: "#f59e0b",
-    span: "",
+    art: ClusterArt,
   },
   {
     name: "E-Commerce Platform",
-    category: "Web Development",
+    category: "Web development",
     desc: "Scalable commerce platform with payment gateway, logistics management and real-time inventory.",
     stack: ["Next.js", "Node.js", "MongoDB", "Stripe"],
-    accent: "#ec4899",
-    span: "lg:col-span-2",
+    art: OrdersArt,
   },
 ];
 
 export default function Projects() {
   return (
-    <section id="projects" className="section">
+    <section id="projects" className="section ruled">
       <div className="container">
-        {/* Header */}
-        <div
-          style={{
-            display: "flex",
-            flexWrap: "wrap",
-            justifyContent: "space-between",
-            alignItems: "flex-end",
-            gap: 20,
-            marginBottom: 48,
-          }}
-        >
-          <div>
-            <span className="sec-label" style={{ display: "block" }}>Projects</span>
-            <h2
-              style={{
-                fontSize: "clamp(28px, 4vw, 52px)",
-                fontWeight: 800,
-                letterSpacing: "-0.03em",
-                lineHeight: 1.05,
-                fontFamily: "var(--sans)",
-              }}
-            >
-              Selected <span className="gradient-text">Work</span>
-            </h2>
-          </div>
-          <Link href="/#contact" className="btn-outline">
-            Start Your Project <ArrowUpRight size={14} />
-          </Link>
+        <div className="head rise">
+          <h2 className="title">Selected work</h2>
+          <p className="lead">
+            Platforms we have designed, built and shipped.{" "}
+            <Link href="/#contact" className="link">
+              Start yours <ArrowRight size={16} style={{ display: "inline", verticalAlign: "-2px" }} />
+            </Link>
+          </p>
         </div>
 
-        {/* Grid */}
-        <div
-          style={{
-            display: "grid",
-            gridTemplateColumns: "repeat(3, 1fr)",
-            gap: 16,
-          }}
-          className="projects-grid"
-        >
-          {projects.map((p) => (
-            <div
-              key={p.name}
-              className={`card card-violet ${p.span}`}
-              style={{ padding: 0, overflow: "hidden", cursor: "pointer" }}
-            >
-              {/* Color header */}
-              <div
-                style={{
-                  height: 120,
-                  background: `linear-gradient(135deg, ${p.accent}15 0%, ${p.accent}05 100%)`,
-                  borderBottom: `1px solid ${p.accent}20`,
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "space-between",
-                  padding: "0 24px",
-                }}
-              >
-                <div
-                  style={{
-                    fontSize: 64,
-                    fontWeight: 900,
-                    color: p.accent,
-                    opacity: 0.12,
-                    letterSpacing: "-0.05em",
-                    lineHeight: 1,
-                    userSelect: "none",
-                    fontFamily: "var(--sans)",
-                  }}
-                >
-                  {p.name.charAt(0)}
-                </div>
-                <div
-                  style={{
-                    width: 32,
-                    height: 32,
-                    borderRadius: "50%",
-                    background: `${p.accent}20`,
-                    border: `1px solid ${p.accent}30`,
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                  }}
-                >
-                  <ArrowUpRight size={14} style={{ color: p.accent }} />
-                </div>
+        <div className="work">
+          {projects.map(({ name, category, desc, stack, art: ProjectArt }) => (
+            <article key={name} className="rise">
+              <ProjectArt />
+              <div className="work-body">
+                <span>{category}</span>
+                <h3>{name}</h3>
+                <p>{desc}</p>
+                <small>{stack.join(", ")}</small>
               </div>
-
-              {/* Content */}
-              <div style={{ padding: "20px 24px 24px" }}>
-                <div
-                  style={{
-                    fontSize: 11,
-                    fontWeight: 600,
-                    color: p.accent,
-                    letterSpacing: "0.06em",
-                    textTransform: "uppercase",
-                    marginBottom: 8,
-                  }}
-                >
-                  {p.category}
-                </div>
-                <h3
-                  style={{
-                    fontSize: 18,
-                    fontWeight: 700,
-                    letterSpacing: "-0.02em",
-                    marginBottom: 10,
-                    fontFamily: "var(--sans)",
-                  }}
-                >
-                  {p.name}
-                </h3>
-                <p style={{ fontSize: 13, color: "var(--muted)", lineHeight: 1.6, marginBottom: 16 }}>
-                  {p.desc}
-                </p>
-                <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
-                  {p.stack.map((t) => (
-                    <span key={t} className="tag">{t}</span>
-                  ))}
-                </div>
-              </div>
-            </div>
+            </article>
           ))}
         </div>
       </div>
-
-      <style>{`
-        @media (max-width: 1024px) { .projects-grid { grid-template-columns: 1fr 1fr !important; } }
-        @media (max-width: 640px) { .projects-grid { grid-template-columns: 1fr !important; } }
-        .lg\\:col-span-2 { grid-column: span 2; }
-        @media (max-width: 1024px) { .lg\\:col-span-2 { grid-column: span 1; } }
-      `}</style>
     </section>
   );
 }

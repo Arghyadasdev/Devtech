@@ -1,41 +1,42 @@
 import Navbar from "@/components/Navbar";
 import Chatbot from "@/components/Chatbot";
 import Hero from "@/components/Hero";
-import Stats from "@/components/Stats";
 import MarqueeHero from "@/components/MarqueeHero";
 import Services from "@/components/Services";
-import Pricing from "@/components/Pricing";
-import Showcase from "@/components/Showcase";
 import Projects from "@/components/Projects";
-import WhyUs from "@/components/WhyUs";
-import TechStack from "@/components/TechStack";
+import Process from "@/components/Process";
 import GlobalReach from "@/components/GlobalReach";
 import About from "@/components/About";
-import Process from "@/components/Process";
+import WhyUs from "@/components/WhyUs";
+import TechStack from "@/components/TechStack";
+import Pricing from "@/components/Pricing";
 import CTA from "@/components/CTA";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
 
 export default function Home() {
   return (
-    <main style={{ background: "var(--bg)" }}>
+    <>
       <Navbar />
-      <Hero />
-      <Stats />
-      <MarqueeHero />
-      <Services />
-      <Pricing />
-      <Showcase />
-      <Projects />
-      <WhyUs />
-      <TechStack />
-      <GlobalReach />
-      <About />
-      <Process />
-      <CTA />
-      <Contact />
+      <main>
+        {/* What we do, and proof */}
+        <Hero />
+        <MarqueeHero />
+        <Services />
+        <Projects />
+        {/* How we work, and who we are */}
+        <Process />
+        <GlobalReach />
+        <About />
+        <WhyUs />
+        <TechStack />
+        {/* What it costs, and how to start */}
+        <Pricing />
+        <CTA />
+        <Contact />
+      </main>
       <Footer />
       <Chatbot />
-    </main>
+    </>
   );
 }

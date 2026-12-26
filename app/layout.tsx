@@ -1,6 +1,13 @@
 import type { Metadata } from "next";
+import { Hanken_Grotesk } from "next/font/google";
 import "./globals.css";
 import HashScrollHandler from "@/components/HashScrollHandler";
+
+const hanken = Hanken_Grotesk({
+  // latin-ext carries the rupee sign used in pricing
+  subsets: ["latin", "latin-ext"],
+  variable: "--font-hanken",
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://devtech.live"),
@@ -37,7 +44,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" className={hanken.variable} data-scroll-behavior="smooth">
       <body>
         <HashScrollHandler />
         {children}

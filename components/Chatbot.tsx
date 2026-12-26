@@ -407,26 +407,25 @@ export default function Chatbot() {
           position: "fixed",
           bottom: 24,
           right: 24,
-          width: 58,
-          height: 58,
+          width: 54,
+          height: 54,
           borderRadius: "50%",
           background: open
             ? "rgba(20,20,26,0.95)"
-            : "linear-gradient(135deg, #84cc16, #65a30d)",
+            : "var(--violet)",
           border: open ? "1px solid rgba(132,204,22,0.3)" : "none",
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
           cursor: "pointer",
-          zIndex: 1000,
+          zIndex: 90,
           transition: "all 0.25s ease",
-          animation: open ? "none" : "fab-pulse 2.5s ease-in-out infinite",
         }}
         aria-label={open ? "Close chat" : "Open chat"}
       >
         {open
           ? <X size={22} color="#fff" />
-          : <MessageCircle size={22} color="#fff" />
+          : <MessageCircle size={22} color="var(--on-accent)" />
         }
 
         {!open && unread > 0 && (
