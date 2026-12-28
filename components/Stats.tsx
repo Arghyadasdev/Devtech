@@ -1,4 +1,4 @@
-const stats = [
+const companyStats = [
   { num: "50+", label: "Projects delivered" },
   { num: "20+", label: "Technologies" },
   { num: "30+", label: "Solutions built" },
@@ -6,17 +6,17 @@ const stats = [
   { num: "24/7", label: "Technical support" },
 ];
 
-export default function Stats() {
+export default function Stats({ stats = companyStats }: { stats?: { num: string; label: string }[] }) {
   return (
     <div className="container stats-wrap">
-    <dl className="stats">
-      {stats.map((s) => (
-        <div key={s.label}>
-          <dt>{s.label}</dt>
-          <dd>{s.num}</dd>
-        </div>
-      ))}
-    </dl>
+      <dl className="stats" data-count={stats.length}>
+        {stats.map((s) => (
+          <div key={s.label}>
+            <dt>{s.label}</dt>
+            <dd>{s.num}</dd>
+          </div>
+        ))}
+      </dl>
     </div>
   );
 }

@@ -583,7 +583,7 @@ const THEMES = {
   dark: { ink: "#ececec", bg: "#121212" },
 }
 
-function InkOrbitSculpture({
+export function InkOrbitSculpture({
   height = "100svh",
   theme = "auto",
   ink,
