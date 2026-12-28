@@ -80,7 +80,7 @@ export default function Navbar() {
 
   return (
     <nav className="nav" data-solid={scrolled || open} aria-label="Main">
-      <div className="container nav-bar">
+      <div className="nav-bar">
         <Link
           href="/"
           className="nav-logo"

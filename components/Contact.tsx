@@ -53,7 +53,7 @@ export default function Contact() {
       setForm({ ...form, [key]: e.target.value });
 
   return (
-    <section id="contact" className="section">
+    <section id="contact" className="section tone-light">
       <div className="container split">
         <div>
           <h2 className="title">Start a conversation</h2>

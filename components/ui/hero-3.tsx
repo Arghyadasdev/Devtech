@@ -11,7 +11,7 @@ interface AnimatedMarqueeHeroProps {
 /** A statement beside its supporting copy, above a slow, seamless image band. */
 export function AnimatedMarqueeHero({ title, description, images, className }: AnimatedMarqueeHeroProps) {
   return (
-    <section className={cn("band", className)}>
+    <section className={cn("band tone-light", className)}>
       <div className="container band-copy rise">
         <h2 className="title">{title}</h2>
         <p className="lead">{description}</p>

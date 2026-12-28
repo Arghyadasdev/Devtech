@@ -30,5 +30,5 @@ const steps: ScrollGlobeStep[] = [
 ];
 
 export default function GlobalReach() {
-  return <ScrollGlobe steps={steps} className="ruled" />;
+  return <ScrollGlobe steps={steps} className="tone-forest" />;
 }

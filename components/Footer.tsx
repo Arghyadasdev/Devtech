@@ -36,7 +36,7 @@ export default function Footer() {
   };
 
   return (
-    <footer className="footer">
+    <footer className="footer tone-forest">
       <div className="container">
         <div className="footer-grid">
           <div>

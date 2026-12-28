@@ -8,15 +8,16 @@ const steps = [
 
 export default function Process() {
   return (
-    <section id="process" className="section ruled" style={{ background: "var(--surface)" }}>
+    <section id="process" className="section tone-light">
       <div className="container">
         <div className="head rise">
           <h2 className="title">How we work</h2>
           <p className="lead">Five stages, one team throughout, from first call to live support.</p>
         </div>
         <ol className="steps rise">
-          {steps.map((s) => (
-            <li key={s.title}>
+          {steps.map((s, i) => (
+            <li key={s.title} style={{ "--i": i } as React.CSSProperties}>
+              <span aria-hidden="true">{i + 1}</span>
               <h3>{s.title}</h3>
               <p>{s.desc}</p>
             </li>

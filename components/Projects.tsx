@@ -1,11 +1,10 @@
-import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import type { CSSProperties } from "react";
 
 const line = { fill: "none", stroke: "currentColor", strokeWidth: 1.5 } as const;
 
 function Art({ children }: { children: React.ReactNode }) {
   return (
-    <div className="work-art" aria-hidden="true">
+    <div className="job-art" aria-hidden="true">
       <svg viewBox="0 0 400 200" preserveAspectRatio="xMidYMid meet">
         {children}
       </svg>
@@ -34,7 +33,7 @@ function NetworkArt() {
       </g>
       <path className="hot trace" pathLength={1} d="M80 100 L160 78 L240 122 L320 70" {...line} strokeWidth={2} />
       {layers.flatMap((l) =>
-        l.ys.map((y) => <circle key={`${l.x}-${y}`} cx={l.x} cy={y} r={6} {...line} fill="var(--surface)" />)
+        l.ys.map((y) => <circle key={`${l.x}-${y}`} cx={l.x} cy={y} r={6} {...line} fill="var(--art)" />)
       )}
       <g className="hot" fill="currentColor">
         <circle cx={80} cy={100} r={6} />
@@ -55,11 +54,11 @@ function ModulesArt() {
       <path d="M270 48 H200 M130 152 H200" {...line} />
       {boxes.map(([x, y]) => (
         <g key={`${x}-${y}`} {...line}>
-          <rect x={x} y={y} width={60} height={40} rx={5} fill="var(--surface)" />
+          <rect x={x} y={y} width={60} height={40} rx={5} fill="var(--art)" />
           <path d={`M${x + 10} ${y + 15} h26 M${x + 10} ${y + 25} h40`} />
         </g>
       ))}
-      <rect className="hot" x={180} y={80} width={40} height={40} rx={8} {...line} strokeWidth={2} fill="var(--surface)" />
+      <rect className="hot" x={180} y={80} width={40} height={40} rx={8} {...line} strokeWidth={2} fill="var(--art)" />
     </Art>
   );
 }
@@ -136,6 +135,7 @@ const projects = [
     desc: "AI-powered software and intelligent automation platform enabling businesses to automate repetitive workflows.",
     stack: ["Python", "TensorFlow", "FastAPI", "React"],
     art: NetworkArt,
+    colors: { "--art": "#a3e635", "--ink": "#14532d", "--hot": "#0b2213" },
   },
   {
     name: "Enterprise ERP",
@@ -143,6 +143,7 @@ const projects = [
     desc: "Integrated ERP for schools, colleges and businesses. HR, finance, inventory and academic management.",
     stack: ["Node.js", "PostgreSQL", "React", "Docker"],
     art: ModulesArt,
+    colors: { "--art": "#0f3a1f", "--ink": "#6fa07c", "--hot": "#a3e635" },
   },
   {
     name: "HealthPredict",
@@ -150,6 +151,7 @@ const projects = [
     desc: "AI health risk prediction using ML models trained on clinical datasets to surface early risk signals.",
     stack: ["Python", "Scikit-learn", "Next.js", "AWS"],
     art: PulseArt,
+    colors: { "--art": "#d5ebc9", "--ink": "#7fa67f", "--hot": "#14532d" },
   },
   {
     name: "CloudOps",
@@ -157,6 +159,7 @@ const projects = [
     desc: "Cloud infrastructure automation. Multi-cloud provisioning, monitoring, alerting and CI/CD management.",
     stack: ["Terraform", "Kubernetes", "Go", "Grafana"],
     art: ClusterArt,
+    colors: { "--art": "#1f6b38", "--ink": "#a5cfa8", "--hot": "#d9f99d" },
   },
   {
     name: "E-Commerce Platform",
@@ -164,32 +167,32 @@ const projects = [
     desc: "Scalable commerce platform with payment gateway, logistics management and real-time inventory.",
     stack: ["Next.js", "Node.js", "MongoDB", "Stripe"],
     art: OrdersArt,
+    colors: { "--art": "#c3e3ac", "--ink": "#5f8f5f", "--hot": "#0b2213" },
   },
 ];
 
 export default function Projects() {
   return (
-    <section id="projects" className="section ruled">
+    <section id="projects" className="section tone-forest">
       <div className="container">
         <div className="head rise">
           <h2 className="title">Selected work</h2>
-          <p className="lead">
-            Platforms we have designed, built and shipped.{" "}
-            <Link href="/#contact" className="link">
-              Start yours <ArrowRight size={16} style={{ display: "inline", verticalAlign: "-2px" }} />
-            </Link>
-          </p>
+          <p className="lead">Platforms we have designed, built and shipped.</p>
         </div>
 
-        <div className="work">
-          {projects.map(({ name, category, desc, stack, art: ProjectArt }) => (
-            <article key={name} className="rise">
+        <div className="jobs">
+          {projects.map(({ name, category, desc, stack, colors, art: ProjectArt }, i) => (
+            <article key={name} className="job" style={{ "--i": i, ...colors } as CSSProperties}>
               <ProjectArt />
-              <div className="work-body">
+              <div className="job-body">
                 <span>{category}</span>
                 <h3>{name}</h3>
                 <p>{desc}</p>
-                <small>{stack.join(", ")}</small>
+                <ul>
+                  {stack.map((t) => (
+                    <li key={t}>{t}</li>
+                  ))}
+                </ul>
               </div>
             </article>
           ))}

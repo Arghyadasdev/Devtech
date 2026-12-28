@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Hanken_Grotesk } from "next/font/google";
+import { Funnel_Display, Hanken_Grotesk } from "next/font/google";
 import "./globals.css";
 import HashScrollHandler from "@/components/HashScrollHandler";
 
@@ -8,6 +8,8 @@ const hanken = Hanken_Grotesk({
   subsets: ["latin", "latin-ext"],
   variable: "--font-hanken",
 });
+
+const funnel = Funnel_Display({ subsets: ["latin"], variable: "--font-funnel" });
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://devtech.live"),
@@ -44,7 +46,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={hanken.variable} data-scroll-behavior="smooth">
+    <html lang="en" className={`${hanken.variable} ${funnel.variable}`} data-scroll-behavior="smooth">
       <body>
         <HashScrollHandler />
         {children}

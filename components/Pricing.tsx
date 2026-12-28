@@ -66,7 +66,7 @@ const plans = [
 
 export default function Pricing() {
   return (
-    <section id="pricing" className="section ruled">
+    <section id="pricing" className="section tone-light">
       <div className="container">
         <div className="head rise">
           <h2 className="title">Clear, affordable pricing</h2>

@@ -1,6 +1,7 @@
 import Navbar from "@/components/Navbar";
 import Chatbot from "@/components/Chatbot";
 import Hero from "@/components/Hero";
+import Stats from "@/components/Stats";
 import MarqueeHero from "@/components/MarqueeHero";
 import Services from "@/components/Services";
 import Projects from "@/components/Projects";
@@ -21,6 +22,7 @@ export default function Home() {
       <main>
         {/* What we do, and proof */}
         <Hero />
+        <Stats />
         <MarqueeHero />
         <Services />
         <Projects />

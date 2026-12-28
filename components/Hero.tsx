@@ -3,7 +3,6 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import Stats from "@/components/Stats";
 import { BlackHoleHeroSection } from "@/components/ui/blackhole-hero-section";
 
 function useNarrow(query = "(max-width: 767px)") {
@@ -22,7 +21,7 @@ export default function Hero() {
   const narrow = useNarrow();
 
   return (
-    <section id="hero" style={{ minHeight: "100svh", position: "relative" }}>
+    <section id="hero">
       <BlackHoleHeroSection
         focus={narrow ? [0.5, 0.78] : [0.72, 0.46]}
         scrim={narrow ? "top" : "left"}
@@ -36,10 +35,9 @@ export default function Hero() {
         glow={1}
         steps={narrow ? 200 : 280}
         resolution={narrow ? 0.55 : 0.65}
-        style={{ minHeight: "100svh" }}
+        style={{ minHeight: "calc(100svh - 104px)" }}
       >
         <div className="container hero-inner">
-          <div className="hero-copy">
             <h1 className="display">
               Technology
               <br />
@@ -59,8 +57,6 @@ export default function Hero() {
                 View our work
               </Link>
             </div>
-          </div>
-          <Stats />
         </div>
       </BlackHoleHeroSection>
     </section>

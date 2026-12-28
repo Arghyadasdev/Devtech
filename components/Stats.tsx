@@ -8,6 +8,7 @@ const stats = [
 
 export default function Stats() {
   return (
+    <div className="container stats-wrap">
     <dl className="stats">
       {stats.map((s) => (
         <div key={s.label}>
@@ -16,5 +17,6 @@ export default function Stats() {
         </div>
       ))}
     </dl>
+    </div>
   );
 }

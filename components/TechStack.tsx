@@ -10,7 +10,7 @@ const techGroups = [
 
 export default function TechStack() {
   return (
-    <section className="section ruled" style={{ background: "var(--surface)" }}>
+    <section className="section tone-forest">
       <div className="container split">
         <div className="aside">
           <h2 className="title">Technologies we work with</h2>

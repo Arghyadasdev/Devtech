@@ -9,9 +9,9 @@ const reasons = [
 
 export default function WhyUs() {
   return (
-    <section style={{ paddingBottom: "var(--section)" }}>
+    <section className="tone-light" style={{ paddingBottom: "var(--section)" }}>
       <div className="container">
-        <h2 className="title rise" style={{ marginBottom: 48, fontSize: "clamp(26px, 2.6vw, 34px)" }}>
+        <h2 className="title rise" style={{ marginBottom: 48, fontSize: "clamp(30px, 3.4vw, 46px)" }}>
           Why teams choose us
         </h2>
         <div className="reasons rise">

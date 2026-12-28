@@ -17,7 +17,7 @@ const facts = [
 
 export default function About() {
   return (
-    <section id="about" className="section ruled">
+    <section id="about" className="section tone-light">
       <div className="container about-grid">
         <div className="rise">
           <h2 className="title">We build technology that moves businesses forward</h2>

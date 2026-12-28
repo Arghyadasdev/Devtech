@@ -412,8 +412,8 @@ export default function Chatbot() {
           borderRadius: "50%",
           background: open
             ? "rgba(20,20,26,0.95)"
-            : "var(--violet)",
-          border: open ? "1px solid rgba(132,204,22,0.3)" : "none",
+            : "#0b2213",
+          border: open ? "1px solid rgba(132,204,22,0.3)" : "1px solid rgba(190,242,100,0.45)",
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
@@ -425,7 +425,7 @@ export default function Chatbot() {
       >
         {open
           ? <X size={22} color="#fff" />
-          : <MessageCircle size={22} color="var(--on-accent)" />
+          : <MessageCircle size={22} color="#bef264" />
         }
 
         {!open && unread > 0 && (

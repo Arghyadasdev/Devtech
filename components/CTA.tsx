@@ -15,8 +15,8 @@ const IMAGES = [
 
 export default function CTA() {
   return (
-    <section className="ruled" style={{ borderBottom: "1px solid var(--border)" }}>
-      <ImageStreamHero images={IMAGES} cards={9} speed={36} axis={50}>
+    <section>
+      <ImageStreamHero images={IMAGES} cards={9} speed={36} axis={50} className="corridor">
         <div className="closing">
           <h2 className="display">
             Have an idea?
