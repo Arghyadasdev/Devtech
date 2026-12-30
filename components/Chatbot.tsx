@@ -49,13 +49,13 @@ function getReply(input: string): string {
     return "We build custom software solutions:\n\n• Enterprise ERP applications\n• SaaS platforms\n• API development\n• Database architecture\n• Business automation\n\nEvery solution is tailored to your requirements.";
 
   if (match(q, ["price", "cost", "pricing", "budget", "how much", "quote"]))
-    return "Project cost depends on scope, complexity and timeline.\n\nWe offer free initial consultations and provide detailed estimates after understanding your requirements.\n\nContact us:\n📧 arghayadasdev@gmail.com\n📞 +91 7001982361";
+    return "Project cost depends on scope, complexity and timeline.\n\nWe offer free initial consultations and provide detailed estimates after understanding your requirements.\n\nContact us:\n📧 arghya.dasdev@devtech.live";
 
   if (match(q, ["contact", "reach", "email", "phone", "call"]))
-    return "Reach Dev Technology at:\n\n📞 +91 7001982361\n📧 arghayadasdev@gmail.com\n🌐 devtech.live\n\nOr fill the contact form on this page — we respond within 24 hours.";
+    return "Reach Dev Technology at:\n\n📧 arghya.dasdev@devtech.live\n🌐 devtech.live\n\nOr fill the contact form on this page — we respond within 24 hours.";
 
   if (match(q, ["start", "get started", "project", "hire", "work with"]))
-    return "Getting started is simple:\n\n1. Tell us about your project\n2. We schedule a free discovery call\n3. We send a proposal and timeline\n4. We begin development\n\nReach us at arghayadasdev@gmail.com or call +91 7001982361.";
+    return "Getting started is simple:\n\n1. Tell us about your project\n2. We schedule a free discovery call\n3. We send a proposal and timeline\n4. We begin development\n\nReach us at arghya.dasdev@devtech.live.";
 
   if (match(q, ["project", "portfolio", "work", "case study", "built"]))
     return "Featured projects:\n\n• Dev AI — AI automation platform\n• Enterprise ERP — School & business management\n• HealthPredict — AI health risk prediction\n• CloudOps — DevOps automation platform\n• E-Commerce Platform — Scalable online store";
@@ -73,9 +73,9 @@ function getReply(input: string): string {
     return "Our tech stack:\n\n• Languages: Python, JavaScript, Java, PHP\n• Frontend: React, Angular, Next.js\n• Backend: Node.js, Django, Laravel\n• Cloud: AWS, Azure, Google Cloud\n• AI/ML: TensorFlow, PyTorch, OpenAI\n• DevOps: Docker, Kubernetes, Terraform";
 
   if (match(q, ["bye", "goodbye", "thanks", "thank you"]))
-    return "Thanks for reaching out! Feel free to contact us anytime.\n\n📞 +91 7001982361\n📧 arghayadasdev@gmail.com\n\nWe look forward to working with you.";
+    return "Thanks for reaching out! Feel free to contact us anytime.\n\n📧 arghya.dasdev@devtech.live\n\nWe look forward to working with you.";
 
-  return "I didn't catch that. You can ask about:\n\n• Services (cloud, AI, web, mobile, DevOps)\n• Project examples\n• Pricing & timelines\n• Getting started\n• Contact information\n\nOr email arghayadasdev@gmail.com directly.";
+  return "I didn't catch that. You can ask about:\n\n• Services (cloud, AI, web, mobile, DevOps)\n• Project examples\n• Pricing & timelines\n• Getting started\n• Contact information\n\nOr email arghya.dasdev@devtech.live directly.";
 }
 
 function match(q: string, keywords: string[]): boolean {

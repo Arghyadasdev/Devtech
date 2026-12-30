@@ -73,8 +73,7 @@ export default function Footer() {
           <div>
             <h2>Contact</h2>
             <ul>
-              <li><a href="mailto:arghayadasdev@gmail.com">arghayadasdev@gmail.com</a></li>
-              <li><a href="tel:+917001982361">+91 7001982361</a></li>
+              <li><a href="mailto:arghya.dasdev@devtech.live">arghya.dasdev@devtech.live</a></li>
               <li><a href="https://devtech.live">devtech.live</a></li>
             </ul>
           </div>

@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     "Portfolio of Arghya Das Dev, founder of Dev Technology: machine learning projects, full-stack platforms, publications and teaching.",
 };
 
-const EMAIL = "mailto:arghayadasdev@gmail.com";
+const EMAIL = "mailto:arghya.dasdev@devtech.live";
 const GITHUB = "https://github.com/Arghyadasdev";
 
 const stats = [
@@ -90,8 +90,7 @@ const education = [
 ];
 
 const contacts = [
-  { label: "arghayadasdev@gmail.com", href: EMAIL },
-  { label: "+91 7001982361", href: "tel:+917001982361" },
+  { label: "arghya.dasdev@devtech.live", href: EMAIL },
   { label: "github.com/Arghyadasdev", href: GITHUB },
   { label: "devtech.live", href: "https://devtech.live" },
 ];

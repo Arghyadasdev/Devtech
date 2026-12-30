@@ -25,7 +25,7 @@ export default function Contact() {
     setSending(true);
     setError(null);
     try {
-      const res = await fetch("https://formsubmit.co/ajax/arghayadasdev@gmail.com", {
+      const res = await fetch("https://formsubmit.co/ajax/arghya.dasdev@devtech.live", {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify({
@@ -38,10 +38,13 @@ export default function Contact() {
           _subject: `New project inquiry from ${form.name}`,
         }),
       });
-      if (!res.ok) throw new Error("Request failed");
+      // FormSubmit can answer 200 with success "false", such as before the
+      // address is activated. Treat that as a failure, not a sent message.
+      const result = await res.json();
+      if (!res.ok || String(result.success) !== "true") throw new Error("Request failed");
       setSent(true);
     } catch {
-      setError("Couldn't send — please email arghayadasdev@gmail.com directly instead.");
+      setError("Couldn't send — please email arghya.dasdev@devtech.live directly instead.");
     } finally {
       setSending(false);
     }
@@ -60,12 +63,8 @@ export default function Contact() {
           <p className="lead">Tell us about your project. We respond within 24 hours.</p>
           <ul className="contact-list">
             <li>
-              <span>Phone</span>
-              <a href="tel:+917001982361">+91 7001982361</a>
-            </li>
-            <li>
               <span>Email</span>
-              <a href="mailto:arghayadasdev@gmail.com">arghayadasdev@gmail.com</a>
+              <a href="mailto:arghya.dasdev@devtech.live">arghya.dasdev@devtech.live</a>
             </li>
             <li>
               <span>Website</span>
